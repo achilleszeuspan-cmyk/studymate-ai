@@ -383,14 +383,67 @@ document.getElementById("quizResult").innerHTML=
  
 // SUMMARY FUNCTIONS
 function makeSummary(){
-  // Summary code...
+let title=document.getElementById("chapterTitle").value.trim();
+let raw=document.getElementById("chapterText").value.trim();
+
+if(!raw){
+alert("Paste your chapter text first!");
+return;
 }
 
-// ...other Summary functions...
+let sentences=raw.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[raw];
+let summary=sentences.slice(0,4).join(" ").trim();
 
-// PROGRESS
-function renderProgress(){
+let words=raw.toLowerCase().match(/[a-z]{4,}/g)||[];
+let counts={};
 
+words.forEach(w=>{
+counts[w]=(counts[w]||0)+1;
+});
+
+let keywords=Object.keys(counts)
+.sort((a,b)=>counts[b]-counts[a])
+.slice(0,8);
+
+document.getElementById("summaryHeading").textContent=title||"Chapter Summary";
+document.getElementById("summaryOutput").textContent=summary;
+document.getElementById("summaryKeywords").textContent=keywords.join(", ");
+document.getElementById("summaryResult").classList.remove("hidden");
+}
+
+function copySummary(){
+let text=document.getElementById("summaryOutput").textContent;
+if(!text){
+alert("Make a summary first!");
+return;
+}
+navigator.clipboard.writeText(text)
+.then(()=>alert("Summary copied!"))
+.catch(()=>alert("Please select and copy the summary manually."));
+}
+
+function saveSummary(){
+let title=document.getElementById("chapterTitle").value.trim()||"Chapter Summary";
+let text=document.getElementById("summaryOutput").textContent;
+
+if(!text){
+alert("Make a summary first!");
+return;
+}
+
+let notes=getData("sm_notes");
+notes.unshift({
+title:title,
+text:text+"\n\nImportant keywords: "+document.getElementById("summaryKeywords").textContent,
+subject:document.getElementById("summarySubject").value,
+id:Date.now()
+});
+
+setData("sm_notes",notes);
+renderNotes();
+alert("Summary saved to My Notes!");
+}
+ 
 // PROGRESS
 function renderProgress(){
 let scores=getData("sm_scores");
