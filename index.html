@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101426;
+  color:white;
+}
+header{
+  padding:24px 18px;
+  background:linear-gradient(135deg,#4935a9,#176c91);
+  border-radius:0 0 24px 24px;
+}
+header h1{margin:0;font-size:27px}
+header p{color:#e0e5ff}
+main{padding:18px}
+h2{font-size:19px}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.card{
+  background:#202943;
+  padding:18px 12px;
+  border-radius:15px;
+  text-align:center;
+}
+.card a{
+  color:white;
+  text-decoration:none;
+  display:block;
+}
+.emoji{font-size:30px}
+button{
+  background:#7458ed;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  width:100%;
+  margin-top:10px;
+  font-size:15px;
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:0;
+  border-radius:9px;
+  background:#26334e;
+  color:white;
+}
+section{margin-bottom:25px}
+.small{color:#aebbd7;font-size:13px}
+footer{text-align:center;padding:20px;color:#aebbd7}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 StudyMate AI</h1>
+  <p>Your personal learning companion.</p>
+  <p>Learn smarter. Score better. 🚀</p>
+</header>
+
+<main>
+
+<section>
+<h2>🤖 AI Study Assistants</h2>
+<div class="grid">
+  <div class="card">
+    <div class="emoji">🟢</div>
+    <h3>ChatGPT</h3>
+    <a href="https://chatgpt.com/" target="_blank">
+      <button>Open ChatGPT</button>
+    </a>
+  </div>
+  <div class="card">
+    <div class="emoji">🟠</div>
+    <h3>Claude</h3>
+    <a href="https://claude.ai/" target="_blank">
+      <button>Open Claude</button>
+    </a>
+  </div>
+</div>
+<p class="small">These buttons open the AI services in your browser.</p>
+</section>
+
+<section>
+<h2>📖 ICSE Class 10 Subjects</h2>
+<div class="grid">
+  <div class="card">📘 English</div>
+  <div class="card">➗ Mathematics</div>
+  <div class="card">⚡ Physics</div>
+  <div class="card">🧪 Chemistry</div>
+  <div class="card">🧬 Biology</div>
+  <div class="card">🏛️ History & Civics</div>
+  <div class="card">🌍 Geography</div>
+  <div class="card">💻 Computer Applications</div>
+</div>
+</section>
+
+<section>
+<h2>📝 My Study Notes</h2>
+<textarea id="notes" rows="5"
+placeholder="Write your revision notes here..."></textarea>
+<button onclick="saveNotes()">Save Notes</button>
+<p id="saved" class="small"></p>
+</section>
+
+<section>
+<h2>⚡ Quick Quiz</h2>
+<div class="card">
+  <p>Which planet is known as the Red Planet?</p>
+  <button onclick="answer(false)">Earth</button>
+  <button onclick="answer(true)">Mars</button>
+  <button onclick="answer(false)">Venus</button>
+  <p id="result"></p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  Made with ❤️ for students<br>
+  StudyMate AI © 2026
+</footer>
+
+<script>
+const notes=document.getElementById("notes");
+notes.value=localStorage.getItem("myNotes")||"";
+
+function saveNotes(){
+  localStorage.setItem("myNotes",notes.value);
+  document.getElementById("saved").innerText="✅ Notes saved!";
+}
+
+function answer(correct){
+  document.getElementById("result").innerText=
+    correct ? "🎉 Correct! Well done!" : "❌ Try again!";
+}
+</script>
+
+</body>
+</html>
