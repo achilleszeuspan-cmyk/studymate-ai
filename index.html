@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>StudyMate AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101426;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 19px;
+ background:linear-gradient(130deg,#5938bd,#147b9a);
+ border-radius:0 0 25px 25px;
+}
+header h1{margin:0;font-size:27px}
+header p{color:#e4e9ff}
+main{padding:17px;max-width:650px;margin:auto}
+section{margin-bottom:25px}
+h2{font-size:19px}
+.card{
+ background:#202943;padding:15px;
+ border-radius:15px;margin-bottom:10px;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,select,input,textarea{
+ font:inherit;border:0;border-radius:10px;padding:12px;
+}
+button{background:#7558ee;color:white;cursor:pointer}
+button:active{opacity:.75}
+input,select,textarea{
+ background:#293651;color:white;width:100%;margin:5px 0;
+}
+textarea{resize:vertical}
+a{color:white;text-decoration:none}
+.small{color:#b4c0dc;font-size:13px}
+.subject{min-height:75px;display:flex;align-items:center;justify-content:center;text-align:center}
+.nav{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:10px 0;position:sticky;top:0;
+ background:#101426;z-index:2;
+}
+.nav button{white-space:nowrap;padding:10px;font-size:13px}
+.hidden{display:none!important}
+.option{
+ display:block;width:100%;margin:8px 0;
+ background:#344260;text-align:left;
+}
+.option.selected{background:#7257db}
+.option.correct{background:#167c58}
+.option.wrong{background:#a63d4b}
+footer{text-align:center;color:#8998b8;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 StudyMate AI</h1>
+<p>Your personal learning companion.</p>
+<p>Learn smarter. Score better. 🚀</p>
+</header>
+
+<main>
+<div class="nav">
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('quiz')">📝 Quiz</button>
+<button onclick="show('notes')">📚 Notes</button>
+<button onclick="show('planner')">📅 Planner</button>
+<button onclick="show('progress')">📊 Progress</button>
+</div>
+
+<!-- HOME -->
+<section id="home">
+<h2>👋 Welcome, Student!</h2>
+<div class="card">
+<h3>Your study dashboard</h3>
+<p id="welcomeDate" class="small"></p>
+<p>Keep learning a little every day!</p>
+</div>
+
+<h2>🤖 AI Study Assistants</h2>
+<div class="grid">
+<div class="card">
+<h3>🟢 ChatGPT</h3>
+<p class="small">Ask doubts and learn.</p>
+<a href="https://chatgpt.com/" target="_blank">
+<button>Open ChatGPT</button></a>
+</div>
+<div class="card">
+<h3>🟠 Claude</h3>
+<p class="small">Understand difficult topics.</p>
+<a href="https://claude.ai/" target="_blank">
+<button>Open Claude</button></a>
+</div>
+</div>
+
+<h2>📖 ICSE Class 10 Subjects</h2>
+<div class="grid" id="subjects"></div>
+
+<h2>⚡ Quick access</h2>
+<div class="grid">
+<button onclick="show('quiz')">Start a quiz</button>
+<button onclick="show('notes')">Write notes</button>
+<button onclick="show('planner')">Plan studies</button>
+<button onclick="show('progress')">View marks</button>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+<h2>📝 Practice Quiz</h2>
+<div class="card">
+<p class="small">Choose a subject</p>
+<select id="quizSubject">
+<option>General Knowledge</option>
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Biology</option>
+<option>Mathematics</option>
+<option>History & Civics</option>
+<option>Geography</option>
+</select>
+<button onclick="startQuiz()">Start quiz</button>
+</div>
+<div id="quizArea" class="card hidden">
+<p id="questionNumber" class="small"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="nextButton" class="hidden" onclick="nextQuestion()">Next question</button>
+</div>
+<div id="quizResult" class="card hidden"></div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="hidden">
+<h2>📚 My Study Notes</h2>
+<div class="card">
+<input id="noteTitle" placeholder="Note title">
+<select id="noteSubject">
+<option>English</option><option>Mathematics</option>
+<option>Physics</option><option>Chemistry</option>
+<option>Biology</option><option>History & Civics</option>
+<option>Geography</option><option>Computer Applications</option>
+</select>
+<textarea id="noteText" rows="7" placeholder="Write your revision notes here..."></textarea>
+<button onclick="saveNote()">Save note</button>
+</div>
+<div id="notesList"></div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner" class="hidden">
+<h2>📅 Daily Study Planner</h2>
+<div class="card">
+<input id="task" placeholder="What do you need to study?">
+<input id="taskDate" type="date">
+<button onclick="addTask()">Add study task</button>
+</div>
+<div id="taskList"></div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="hidden">
+<h2>📊 My Progress</h2>
+<div class="card">
+<h3>Quiz performance</h3>
+<h1 id="totalQuizzes">0</h1>
+<p class="small">Quizzes completed</p>
+<h1 id="averageScore">0%</h1>
+<p class="small">Average score</p>
+</div>
+<h3>Recent results</h3>
+<div id="scoreList"></div>
+</section>
+
+<footer>
+Made with ❤️ for students<br>
+StudyMate AI • 2026
+</footer>
+</main>
+
+<script>
+const subjects=[
+"📘 English","➗ Mathematics","⚡ Physics",
+"🧪 Chemistry","🧬 Biology","🏛️ History & Civics",
+"🌍 Geography","💻 Computer Applications"
+];
+
+document.getElementById("subjects").innerHTML=
+subjects.map(s=>`<div class="card subject">${s}</div>`).join("");
+
+document.getElementById("welcomeDate").textContent=
+new Date().toDateString();
+
+function getData(key){
+try{return JSON.parse(localStorage.getItem(key))||[]}
+catch(e){return []}
+}
+function setData(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
+function show(id){
+["home","quiz","notes","planner","progress"].forEach(x=>
+document.getElementById(x).classList.toggle("hidden",x!==id));
+if(id==="notes")renderNotes();
+if(id==="planner")renderTasks();
+if(id==="progress")renderProgress();
+window.scrollTo(0,0);
+}
+
+// NOTES
+function saveNote(){
+let title=document.getElementById("noteTitle").value.trim();
+let text=document.getElementById("noteText").value.trim();
+let subject=document.getElementById("noteSubject").value;
+if(!title||!text){alert("Enter a title and your notes.");return}
+let notes=getData("sm_notes");
+notes.unshift({title,text,subject,id:Date.now()});
+setData("sm_notes",notes);
+document.getElementById("noteTitle").value="";
+document.getElementById("noteText").value="";
+renderNotes();
+alert("Note saved!");
+}
+function renderNotes(){
+let notes=getData("sm_notes");
+document.getElementById("notesList").innerHTML=
+notes.map(n=>`<div class="card">
+<h3>${escapeHTML(n.title)}</h3>
+<p class="small">${escapeHTML(n.subject)}</p>
+<p>${escapeHTML(n.text).replace(/\n/g,"<br>")}</p>
+<button onclick="deleteNote(${n.id})">Delete</button>
+</div>`).join("")||"<p class='small'>No notes saved yet.</p>";
+}
+function deleteNote(id){
+setData("sm_notes",getData("sm_notes").filter(n=>n.id!==id));
+renderNotes();
+}
+
+// PLANNER
+function addTask(){
+let name=document.getElementById("task").value.trim();
+let date=document.getElementById("taskDate").value;
+if(!name){alert("Enter a study task.");return}
+let tasks=getData("sm_tasks");
+tasks.push({id:Date.now(),name,date,done:false});
+setData("sm_tasks",tasks);
+document.getElementById("task").value="";
+renderTasks();
+}
+function renderTasks(){
+let tasks=getData("sm_tasks");
+document.getElementById("taskList").innerHTML=
+tasks.map(t=>`<div class="card">
+<label>
+<input type="checkbox" style="width:auto" ${t.done?"checked":""}
+onchange="toggleTask(${t.id})">
+${escapeHTML(t.name)}
+</label>
+<p class="small">${escapeHTML(t.date||"No date")}</p>
+<button onclick="deleteTask(${t.id})">Delete</button>
+</div>`).join("")||"<p class='small'>No study tasks yet.</p>";
+}
+function toggleTask(id){
+let tasks=getData("sm_tasks");
+tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+setData("sm_tasks",tasks);renderTasks();
+}
+function deleteTask(id){
+setData("sm_tasks",getData("sm_tasks").filter(t=>t.id!==id));
+renderTasks();
+}
+
+// QUIZ QUESTIONS: DEMONSTRATION SET
+const questions=[
+{q:"Which planet is known as the Red Planet?",a:["Earth","Mars","Venus","Jupiter"],c:1},
+{q:"What is the chemical symbol for water?",a:["CO2","O2","H2O","NaCl"],c:2},
+{q:"What is 12 × 8?",a:["86","96","108","88"],c:1},
+{q:"Which organ pumps blood in the human body?",a:["Lungs","Brain","Heart","Kidney"],c:2},
+{q:"What is the capital of India?",a:["Mumbai","New Delhi","Chennai","Kolkata"],c:1},
+{q:"Which gas do plants absorb during photosynthesis?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2},
+{q:"What is the SI unit of force?",a:["Joule","Newton","Watt","Pascal"],c:1},
+{q:"How many sides does a hexagon have?",a:["Five","Six","Seven","Eight"],c:1},
+{q:"Which is the largest ocean?",a:["Atlantic","Indian","Arctic","Pacific"],c:3},
+{q:"Who wrote the Indian national anthem?",a:["Rabindranath Tagore","Mahatma Gandhi","Sarojini Naidu","Bankim Chandra"],c:0}
+];
+let current=0,score=0,answered=false,quizStarted=false;
+function startQuiz(){
+current=0;score=0;answered=false;quizStarted=true;
+document.getElementById("quizResult").classList.add("hidden");
+document.getElementById("quizArea").classList.remove("hidden");
+renderQuestion();
+}
+function renderQuestion(){
+let q=questions[current];
+document.getElementById("questionNumber").textContent=
+"Question "+(current+1)+" of "+questions.length;
+document.getElementById("question").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("nextButton").classList.add("hidden");
+document.getElementById("options").innerHTML=
+q.a.map((a,i)=>`<button class="option" onclick="chooseAnswer(${i})">${a}</button>`).join("");
+answered=false;
+}
+function chooseAnswer(i){
+if(answered)return;
+answered=true;
+let q=questions[current];
+let buttons=document.querySelectorAll("#options button");
+buttons[q.c].classList.add("correct");
+if(i===q.c){
+score++;
+document.getElementById("feedback").textContent="✅ Correct!";
+}else{
+buttons[i].classList.add("wrong");
+document.getElementById("feedback").textContent="❌ Correct answer: "+q.a[q.c];
+}
+document.getElementById("nextButton").textContent=
+current===questions.length-1?"See results":"Next question";
+document.getElementById("nextButton").classList.remove("hidden");
+}
+function nextQuestion(){
+if(!answered)return;
+if(current<questions.length-1){current++;renderQuestion();}
+else finishQuiz();
+}
+function finishQuiz(){
+let percent=Math.round(score/questions.length*100);
+let results=getData("sm_scores");
+results.unshift({date:new Date().toLocaleDateString(),
+score,total:questions.length,percent,
+subject:document.getElementById("quizSubject").value});
+setData("sm_scores",results);
+document.getElementById("quizArea").classList.add("hidden");
+document.getElementById("quizResult").classList.remove("hidden");
+document.getElementById("quizResult").innerHTML=
+`<h2>🎉 Quiz completed!</h2>
+<h1>${score}/${questions.length}</h1>
+<p>Your score: ${percent}%</p>
+<button onclick="startQuiz()">Try again</button>`;
+}
+
+// PROGRESS
+function renderProgress(){
+let scores=getData("sm_scores");
+let average=scores.length?
+Math.round(scores.reduce((s,x)=>s+x.percent,0)/scores.length):0;
+document.getElementById("totalQuizzes").textContent=scores.length;
+document.getElementById("averageScore").textContent=average+"%";
+document.getElementById("scoreList").innerHTML=
+scores.slice(0,10).map(s=>`<div class="card">
+<strong>${escapeHTML(s.subject)}</strong>
+<p>${s.score}/${s.total} • ${s.percent}%</p>
+<p class="small">${escapeHTML(s.date)}</p>
+</div>`).join("")||"<p class='small'>Complete a quiz to see your progress.</p>";
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+</script>
+</body>
+</html>
