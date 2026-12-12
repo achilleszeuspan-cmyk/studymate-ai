@@ -3,467 +3,750 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101426">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a33">
 <title>StudyMate AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101426;color:#fff;
- font-family:Arial,sans-serif;
+:root {
+  --bg: #071a33;
+  --panel: #102b4c;
+  --card: #15385e;
+  --blue: #249cff;
+  --cyan: #45d9ff;
+  --text: #f3f8ff;
+  --muted: #a9bfd8;
+  --green: #42d6a4;
 }
-header{
- padding:25px 19px;
- background:linear-gradient(130deg,#5938bd,#147b9a);
- border-radius:0 0 25px 25px;
+
+* {
+  box-sizing: border-box;
 }
-header h1{margin:0;font-size:27px}
-header p{color:#e4e9ff}
-main{padding:17px;max-width:650px;margin:auto}
-section{margin-bottom:25px}
-h2{font-size:19px}
-.card{
- background:#202943;padding:15px;
- border-radius:15px;margin-bottom:10px;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 85px;
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button,select,input,textarea{
- font:inherit;border:0;border-radius:10px;padding:12px;
+
+header {
+  padding: 22px 18px;
+  background: linear-gradient(135deg,#123e70,#087eae);
+  border-radius: 0 0 25px 25px;
 }
-button{background:#7558ee;color:white;cursor:pointer}
-button:active{opacity:.75}
-input,select,textarea{
- background:#293651;color:white;width:100%;margin:5px 0;
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
 }
-textarea{resize:vertical}
-a{color:white;text-decoration:none}
-.small{color:#b4c0dc;font-size:13px}
-.subject{min-height:75px;display:flex;align-items:center;justify-content:center;text-align:center}
-.nav{
- display:flex;gap:8px;overflow-x:auto;
- padding:10px 0;position:sticky;top:0;
- background:#101426;z-index:2;
+
+header p {
+  color: #d7edff;
+  margin-bottom: 0;
 }
-.nav button{white-space:nowrap;padding:10px;font-size:13px}
-.hidden{display:none!important}
-.option{
- display:block;width:100%;margin:8px 0;
- background:#344260;text-align:left;
+
+main {
+  padding: 16px;
+  max-width: 700px;
+  margin: auto;
 }
-.option.selected{background:#7257db}
-.option.correct{background:#167c58}
-.option.wrong{background:#a63d4b}
-footer{text-align:center;color:#8998b8;padding:20px}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #244a70;
+  border-radius: 17px;
+  padding: 17px;
+  margin-bottom: 15px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#145b9b,#087eae);
+  padding: 23px;
+  border-radius: 20px;
+  margin-bottom: 17px;
+}
+
+.hero h2 {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+h3 {
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.feature {
+  background: var(--card);
+  border: 1px solid #28547e;
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  min-height: 105px;
+  color: white;
+  text-align: left;
+}
+
+.feature .emoji {
+  font-size: 26px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px 3px 4px 0;
+}
+
+button.secondary {
+  background: #24496e;
+}
+
+button.green {
+  background: #159b79;
+}
+
+button.danger {
+  background: #b94355;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0 12px;
+  background: #071e38;
+  border: 1px solid #37618a;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.result {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  background: #071e38;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.task, .note {
+  background: #173b60;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.task.done {
+  opacity: .6;
+  text-decoration: line-through;
+}
+
+.progress-bar {
+  height: 12px;
+  background: #294766;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  width: 0%;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  background: #0c2745;
+  border-top: 1px solid #315779;
+  padding: 9px 3px;
+  padding-bottom: max(9px, env(safe-area-inset-bottom));
+}
+
+nav button {
+  background: transparent;
+  color: #a9bfd8;
+  padding: 8px 5px;
+  margin: 0;
+  font-size: 11px;
+  flex: 1;
+}
+
+nav button.active {
+  color: var(--cyan);
+}
+
+nav span {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+
+.small {
+  font-size: 12px;
+}
+
+@media (min-width: 600px) {
+  main {
+    padding: 25px;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>📚 StudyMate AI</h1>
-<p>Your personal learning companion.</p>
-<p>Learn smarter. Score better. 🚀</p>
+  <h1>📘 StudyMate AI</h1>
+  <p>Your smart study companion</p>
 </header>
 
 <main>
-<div class="nav">
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('quiz')">📝 Quiz</button>
-<button onclick="show('summary')">📖 Summary</button>
-<button onclick="show('notes')">📚 Notes</button>
-<button onclick="show('planner')">📅 Planner</button>
-<button onclick="show('progress')">📊 Progress</button>
-</div>
- 
-<!-- CHAPTER SUMMARY -->
-<section id="summary" class="hidden">
-<h2>📖 ICSE Chapter Summary Maker</h2>
 
-<div class="card">
-<select id="summarySubject">
-<option>English</option>
-<option>Mathematics</option>
-<option>Physics</option>
-<option>Chemistry</option>
-<option>Biology</option>
-<option>History & Civics</option>
-<option>Geography</option>
-<option>Computer Applications</option>
-</select>
-
-<input id="chapterTitle" placeholder="Enter chapter name">
-
-<textarea id="chapterText" rows="9"
-placeholder="Paste your chapter text here..."></textarea>
-
-<button onclick="makeSummary()">✨ Make Short Summary</button>
-</div>
-
-<div id="summaryResult" class="card hidden">
-<h3>📚 Your Short Summary</h3>
-<p id="summaryHeading"></p>
-<div id="summaryOutput"></div>
-<h3>🔑 Important Words</h3>
-<p id="summaryKeywords"></p>
-<button onclick="copySummary()">📋 Copy Summary</button>
-<button onclick="saveSummary()">💾 Save to Notes</button>
-</div>
-</section>
- 
 <!-- HOME -->
-<section id="home">
-<h2>👋 Welcome, Student!</h2>
-<div class="card">
-<h3>Your study dashboard</h3>
-<p id="welcomeDate" class="small"></p>
-<p>Keep learning a little every day!</p>
-</div>
+<section id="home" class="page active">
+  <div class="hero">
+    <h2>Welcome to StudyMate AI! 👋</h2>
+    <p>Your learning journey starts here.</p>
+    <p id="today"></p>
+  </div>
 
-<h2>🤖 AI Study Assistants</h2>
-<div class="grid">
-<div class="card">
-<h3>🟢 ChatGPT</h3>
-<p class="small">Ask doubts and learn.</p>
-<a href="https://chatgpt.com/" target="_blank">
-<button>Open ChatGPT</button></a>
-</div>
-<div class="card">
-<h3>🟠 Claude</h3>
-<p class="small">Understand difficult topics.</p>
-<a href="https://claude.ai/" target="_blank">
-<button>Open Claude</button></a>
-</div>
-</div>
+  <h2>What would you like to do?</h2>
 
-<h2>📖 ICSE Class 10 Subjects</h2>
-<div class="grid" id="subjects"></div>
+  <div class="grid">
+    <button class="feature" onclick="showPage('tutor')">
+      <span class="emoji">🤖</span>
+      AI Tutor
+    </button>
 
-<h2>⚡ Quick access</h2>
-<div class="grid">
-<button onclick="show('quiz')">Start a quiz</button>
-<button onclick="show('notes')">Write notes</button>
-<button onclick="show('planner')">Plan studies</button>
-<button onclick="show('progress')">View marks</button>
-</div>
+    <button class="feature" onclick="showPage('notes')">
+      <span class="emoji">📝</span>
+      Smart Notes
+    </button>
+
+    <button class="feature" onclick="showPage('summary')">
+      <span class="emoji">📚</span>
+      Chapter Summary
+    </button>
+
+    <button class="feature" onclick="showPage('quiz')">
+      <span class="emoji">🧠</span>
+      Quiz Zone
+    </button>
+
+    <button class="feature" onclick="showPage('planner')">
+      <span class="emoji">📅</span>
+      Study Planner
+    </button>
+
+    <button class="feature" onclick="showPage('progress')">
+      <span class="emoji">📊</span>
+      My Progress
+    </button>
+  </div>
 </section>
 
-<!-- QUIZ -->
-<section id="quiz" class="hidden">
-<h2>📝 Practice Quiz</h2>
-<div class="card">
-<p class="small">Choose a subject</p>
-<select id="quizSubject">
-<option>General Knowledge</option>
-<option>Physics</option>
-<option>Chemistry</option>
-<option>Biology</option>
-<option>Mathematics</option>
-<option>History & Civics</option>
-<option>Geography</option>
-</select>
-<button onclick="startQuiz()">Start quiz</button>
-</div>
-<div id="quizArea" class="card hidden">
-<p id="questionNumber" class="small"></p>
-<h3 id="question"></h3>
-<div id="options"></div>
-<p id="feedback"></p>
-<button id="nextButton" class="hidden" onclick="nextQuestion()">Next question</button>
-</div>
-<div id="quizResult" class="card hidden"></div>
+<!-- AI TUTOR -->
+<section id="tutor" class="page">
+  <h2>🤖 AI Tutor</h2>
+  <div class="card">
+    <h3>Choose your AI assistant</h3>
+    <p class="muted">Open an AI assistant to ask questions and learn.</p>
+    <button onclick="openAI('chatgpt')">Open ChatGPT ↗</button>
+    <button class="secondary" onclick="openAI('claude')">Open Claude ↗</button>
+  </div>
+  <p class="muted small">These buttons open the AI services in your browser. Their services may require sign-in.</p>
 </section>
 
 <!-- NOTES -->
-<section id="notes" class="hidden">
-<h2>📚 My Study Notes</h2>
-<div class="card">
-<input id="noteTitle" placeholder="Note title">
-<select id="noteSubject">
-<option>English</option><option>Mathematics</option>
-<option>Physics</option><option>Chemistry</option>
-<option>Biology</option><option>History & Civics</option>
-<option>Geography</option><option>Computer Applications</option>
-</select>
-<textarea id="noteText" rows="7" placeholder="Write your revision notes here..."></textarea>
-<button onclick="saveNote()">Save note</button>
-</div>
-<div id="notesList"></div>
+<section id="notes" class="page">
+  <h2>📝 Smart Notes</h2>
+  <div class="card">
+    <label>Note title</label>
+    <input id="noteTitle" placeholder="Enter note title">
+
+    <label>Your notes</label>
+    <textarea id="noteText" placeholder="Write your study notes here..."></textarea>
+
+    <button onclick="saveNote()">Save Note</button>
+  </div>
+  <h3>Saved Notes</h3>
+  <div id="notesList"></div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary" class="page">
+  <h2>📚 Chapter Summary Maker</h2>
+  <div class="card">
+    <p class="muted">Paste your chapter text below to create a shorter version.</p>
+    <textarea id="chapterText" placeholder="Paste your chapter text here..."></textarea>
+    <button onclick="makeSummary()">Generate Summary</button>
+    <div id="summaryResult" class="result" style="display:none"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="page">
+  <h2>🧠 Quiz Zone</h2>
+  <div class="card">
+    <p class="muted">Test your knowledge with a short general knowledge quiz.</p>
+    <div id="quizArea"></div>
+    <button onclick="startQuiz()">Start / Restart Quiz</button>
+  </div>
 </section>
 
 <!-- PLANNER -->
-<section id="planner" class="hidden">
-<h2>📅 Daily Study Planner</h2>
-<div class="card">
-<input id="task" placeholder="What do you need to study?">
-<input id="taskDate" type="date">
-<button onclick="addTask()">Add study task</button>
-</div>
-<div id="taskList"></div>
+<section id="planner" class="page">
+  <h2>📅 Study Planner</h2>
+  <div class="card">
+    <label>Study task</label>
+    <input id="taskInput" placeholder="Example: Revise Biology">
+
+    <label>Study date</label>
+    <input id="taskDate" type="date">
+
+    <button onclick="addTask()">Add Task</button>
+  </div>
+
+  <h3>My Tasks</h3>
+  <div id="taskList"></div>
 </section>
 
 <!-- PROGRESS -->
-<section id="progress" class="hidden">
-<h2>📊 My Progress</h2>
-<div class="card">
-<h3>Quiz performance</h3>
-<h1 id="totalQuizzes">0</h1>
-<p class="small">Quizzes completed</p>
-<h1 id="averageScore">0%</h1>
-<p class="small">Average score</p>
-</div>
-<h3>Recent results</h3>
-<div id="scoreList"></div>
+<section id="progress" class="page">
+  <h2>📊 My Progress</h2>
+
+  <div class="card">
+    <h3>Study Activity</h3>
+    <p>Notes saved: <strong id="noteCount">0</strong></p>
+    <p>Tasks completed: <strong id="taskCount">0</strong></p>
+    <p>Quiz points: <strong id="quizScore">0</strong></p>
+  </div>
+
+  <div class="card">
+    <h3>Task Completion</h3>
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <p id="progressText" class="muted">0% completed</p>
+  </div>
 </section>
 
-<footer>
-Made with ❤️ for students<br>
-StudyMate AI • 2026
-</footer>
 </main>
 
+<!-- BOTTOM NAVIGATION -->
+<nav>
+  <button class="active" data-page="home" onclick="showPage('home')">
+    <span>🏠</span>Home
+  </button>
+  <button data-page="tutor" onclick="showPage('tutor')">
+    <span>🤖</span>AI
+  </button>
+  <button data-page="notes" onclick="showPage('notes')">
+    <span>📝</span>Notes
+  </button>
+  <button data-page="quiz" onclick="showPage('quiz')">
+    <span>🧠</span>Quiz
+  </button>
+  <button data-page="planner" onclick="showPage('planner')">
+    <span>📅</span>Plan
+  </button>
+</nav>
+
 <script>
-const subjects=[
-"📘 English","➗ Mathematics","⚡ Physics",
-"🧪 Chemistry","🧬 Biology","🏛️ History & Civics",
-"🌍 Geography","💻 Computer Applications"
-];
+// PAGE NAVIGATION
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
 
-document.getElementById("subjects").innerHTML=
-subjects.map(s=>`<div class="card subject">${s}</div>`).join("");
+  document.getElementById(id).classList.add('active');
 
-document.getElementById("welcomeDate").textContent=
-new Date().toDateString();
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.toggle('active', button.dataset.page === id);
+  });
 
-function getData(key){
-try{return JSON.parse(localStorage.getItem(key))||[]}
-catch(e){return []}
+  if (id === 'notes') renderNotes();
+  if (id === 'planner') renderTasks();
+  if (id === 'progress') renderProgress();
+
+  window.scrollTo(0, 0);
 }
-function setData(key,value){
-localStorage.setItem(key,JSON.stringify(value));
-}
-function show(id){
-["home","quiz","summary","notes","planner","progress"].forEach(x=>
-document.getElementById(x).classList.toggle("hidden",x!==id));
-if(id==="notes")renderNotes();
-if(id==="planner")renderTasks();
-if(id==="progress")renderProgress();
-window.scrollTo(0,0);
+
+// DATE
+document.getElementById('today').textContent =
+  new Date().toLocaleDateString(undefined, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+// AI LINKS
+function openAI(name) {
+  const urls = {
+    chatgpt: 'https://chatgpt.com/',
+    claude: 'https://claude.ai/'
+  };
+  window.open(urls[name], '_blank', 'noopener');
 }
 
 // NOTES
-function saveNote(){
-let title=document.getElementById("noteTitle").value.trim();
-let text=document.getElementById("noteText").value.trim();
-let subject=document.getElementById("noteSubject").value;
-if(!title||!text){alert("Enter a title and your notes.");return}
-let notes=getData("sm_notes");
-notes.unshift({title,text,subject,id:Date.now()});
-setData("sm_notes",notes);
-document.getElementById("noteTitle").value="";
-document.getElementById("noteText").value="";
-renderNotes();
-alert("Note saved!");
-}
-function renderNotes(){
-let notes=getData("sm_notes");
-document.getElementById("notesList").innerHTML=
-notes.map(n=>`<div class="card">
-<h3>${escapeHTML(n.title)}</h3>
-<p class="small">${escapeHTML(n.subject)}</p>
-<p>${escapeHTML(n.text).replace(/\n/g,"<br>")}</p>
-<button onclick="deleteNote(${n.id})">Delete</button>
-</div>`).join("")||"<p class='small'>No notes saved yet.</p>";
-}
-function deleteNote(id){
-setData("sm_notes",getData("sm_notes").filter(n=>n.id!==id));
-renderNotes();
+function getNotes() {
+  return JSON.parse(localStorage.getItem('smNotes') || '[]');
 }
 
-// PLANNER
-function addTask(){
-let name=document.getElementById("task").value.trim();
-let date=document.getElementById("taskDate").value;
-if(!name){alert("Enter a study task.");return}
-let tasks=getData("sm_tasks");
-tasks.push({id:Date.now(),name,date,done:false});
-setData("sm_tasks",tasks);
-document.getElementById("task").value="";
-renderTasks();
-}
-function renderTasks(){
-let tasks=getData("sm_tasks");
-document.getElementById("taskList").innerHTML=
-tasks.map(t=>`<div class="card">
-<label>
-<input type="checkbox" style="width:auto" ${t.done?"checked":""}
-onchange="toggleTask(${t.id})">
-${escapeHTML(t.name)}
-</label>
-<p class="small">${escapeHTML(t.date||"No date")}</p>
-<button onclick="deleteTask(${t.id})">Delete</button>
-</div>`).join("")||"<p class='small'>No study tasks yet.</p>";
-}
-function toggleTask(id){
-let tasks=getData("sm_tasks");
-tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
-setData("sm_tasks",tasks);renderTasks();
-}
-function deleteTask(id){
-setData("sm_tasks",getData("sm_tasks").filter(t=>t.id!==id));
-renderTasks();
+function saveNote() {
+  const title = document.getElementById('noteTitle').value.trim();
+  const content = document.getElementById('noteText').value.trim();
+
+  if (!title || !content) {
+    alert('Please enter a title and note.');
+    return;
+  }
+
+  const notes = getNotes();
+  notes.push({
+    id: Date.now(),
+    title,
+    content
+  });
+
+  localStorage.setItem('smNotes', JSON.stringify(notes));
+
+  document.getElementById('noteTitle').value = '';
+  document.getElementById('noteText').value = '';
+
+  renderNotes();
+  alert('Note saved!');
 }
 
-// QUIZ QUESTIONS: DEMONSTRATION SET
-const questions=[
-{q:"Which planet is known as the Red Planet?",a:["Earth","Mars","Venus","Jupiter"],c:1},
-{q:"What is the chemical symbol for water?",a:["CO2","O2","H2O","NaCl"],c:2},
-{q:"What is 12 × 8?",a:["86","96","108","88"],c:1},
-{q:"Which organ pumps blood in the human body?",a:["Lungs","Brain","Heart","Kidney"],c:2},
-{q:"What is the capital of India?",a:["Mumbai","New Delhi","Chennai","Kolkata"],c:1},
-{q:"Which gas do plants absorb during photosynthesis?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2},
-{q:"What is the SI unit of force?",a:["Joule","Newton","Watt","Pascal"],c:1},
-{q:"How many sides does a hexagon have?",a:["Five","Six","Seven","Eight"],c:1},
-{q:"Which is the largest ocean?",a:["Atlantic","Indian","Arctic","Pacific"],c:3},
-{q:"Who wrote the Indian national anthem?",a:["Rabindranath Tagore","Mahatma Gandhi","Sarojini Naidu","Bankim Chandra"],c:0}
+function renderNotes() {
+  const notes = getNotes();
+  const list = document.getElementById('notesList');
+
+  list.innerHTML = '';
+
+  if (!notes.length) {
+    list.innerHTML = '<p class="muted">No notes saved yet.</p>';
+  }
+
+  notes.slice().reverse().forEach(note => {
+    const item = document.createElement('div');
+    item.className = 'note';
+
+    const heading = document.createElement('h3');
+    heading.textContent = note.title;
+
+    const content = document.createElement('p');
+    content.textContent = note.content;
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'Delete';
+    remove.onclick = () => deleteNote(note.id);
+
+    item.append(heading, content, remove);
+    list.appendChild(item);
+  });
+}
+
+function deleteNote(id) {
+  const notes = getNotes().filter(note => note.id !== id);
+  localStorage.setItem('smNotes', JSON.stringify(notes));
+  renderNotes();
+}
+
+// CHAPTER SUMMARY
+function makeSummary() {
+  const text = document.getElementById('chapterText').value.trim();
+  const result = document.getElementById('summaryResult');
+
+  if (!text) {
+    alert('Please paste your chapter text first.');
+    return;
+  }
+
+  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  const count = Math.max(1, Math.ceil(sentences.length * 0.35));
+
+  result.textContent = sentences
+    .slice(0, count)
+    .map(s => s.trim())
+    .join(' ');
+
+  result.style.display = 'block';
+}
+
+// QUIZ
+const questions = [
+  {
+    q: 'Which planet is known as the Red Planet?',
+    a: ['Earth', 'Mars', 'Venus', 'Jupiter'],
+    correct: 1
+  },
+  {
+    q: 'What is the chemical symbol for water?',
+    a: ['CO2', 'O2', 'H2O', 'NaCl'],
+    correct: 2
+  },
+  {
+    q: 'Which is the largest ocean?',
+    a: ['Indian', 'Atlantic', 'Arctic', 'Pacific'],
+    correct: 3
+  },
+  {
+    q: 'How many sides does a hexagon have?',
+    a: ['Five', 'Six', 'Seven', 'Eight'],
+    correct: 1
+  },
+  {
+    q: 'Which gas do plants absorb?',
+    a: ['Oxygen', 'Nitrogen', 'Carbon dioxide', 'Hydrogen'],
+    correct: 2
+  }
 ];
-let current=0,score=0,answered=false,quizStarted=false;
-function startQuiz(){
-current=0;score=0;answered=false;quizStarted=true;
-document.getElementById("quizResult").classList.add("hidden");
-document.getElementById("quizArea").classList.remove("hidden");
-renderQuestion();
-}
-function renderQuestion(){
-let q=questions[current];
-document.getElementById("questionNumber").textContent=
-"Question "+(current+1)+" of "+questions.length;
-document.getElementById("question").textContent=q.q;
-document.getElementById("feedback").textContent="";
-document.getElementById("nextButton").classList.add("hidden");
-document.getElementById("options").innerHTML=
-q.a.map((a,i)=>`<button class="option" onclick="chooseAnswer(${i})">${a}</button>`).join("");
-answered=false;
-}
-function chooseAnswer(i){
-if(answered)return;
-answered=true;
-let q=questions[current];
-let buttons=document.querySelectorAll("#options button");
-buttons[q.c].classList.add("correct");
-if(i===q.c){
-score++;
-document.getElementById("feedback").textContent="✅ Correct!";
-}else{
-buttons[i].classList.add("wrong");
-document.getElementById("feedback").textContent="❌ Correct answer: "+q.a[q.c];
-}
-document.getElementById("nextButton").textContent=
-current===questions.length-1?"See results":"Next question";
-document.getElementById("nextButton").classList.remove("hidden");
-}
-function nextQuestion(){
-if(!answered)return;
-if(current<questions.length-1){current++;renderQuestion();}
-else finishQuiz();
-}
-function finishQuiz(){
-let percent=Math.round(score/questions.length*100);
-let results=getData("sm_scores");
-results.unshift({date:new Date().toLocaleDateString(),
-score,total:questions.length,percent,
-subject:document.getElementById("quizSubject").value});
-setData("sm_scores",results);
-document.getElementById("quizArea").classList.add("hidden");
-document.getElementById("quizResult").classList.remove("hidden");
-document.getElementById("quizResult").innerHTML=
-`<h2>🎉 Quiz completed!</h2>
-<h1>${score}/${questions.length}</h1>
-<p>Your score: ${percent}%</p>
-<button onclick="startQuiz()">Try again</button>`;
-}
- 
-// SUMMARY FUNCTIONS
-function makeSummary(){
-let title=document.getElementById("chapterTitle").value.trim();
-let raw=document.getElementById("chapterText").value.trim();
 
-if(!raw){
-alert("Paste your chapter text first!");
-return;
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+  showQuestion();
 }
 
-let sentences=raw.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[raw];
-let summary=sentences.slice(0,4).join(" ").trim();
+function showQuestion() {
+  const area = document.getElementById('quizArea');
 
-let words=raw.toLowerCase().match(/[a-z]{4,}/g)||[];
-let counts={};
+  if (currentQuestion >= questions.length) {
+    area.innerHTML = `
+      <h3>Quiz completed! 🎉</h3>
+      <p>Your score: ${score} / ${questions.length}</p>
+    `;
 
-words.forEach(w=>{
-counts[w]=(counts[w]||0)+1;
-});
+    localStorage.setItem('smQuizScore',
+      String(Math.max(score, Number(localStorage.getItem('smQuizScore') || 0))));
 
-let keywords=Object.keys(counts)
-.sort((a,b)=>counts[b]-counts[a])
-.slice(0,8);
+    return;
+  }
 
-document.getElementById("summaryHeading").textContent=title||"Chapter Summary";
-document.getElementById("summaryOutput").textContent=summary;
-document.getElementById("summaryKeywords").textContent=keywords.join(", ");
-document.getElementById("summaryResult").classList.remove("hidden");
+  answered = false;
+  const q = questions[currentQuestion];
+
+  area.innerHTML = '';
+
+  const heading = document.createElement('h3');
+  heading.textContent =
+    `Question ${currentQuestion + 1}: ${q.q}`;
+  area.appendChild(heading);
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement('button');
+    button.className = 'secondary';
+    button.style.display = 'block';
+    button.style.width = '100%';
+    button.style.textAlign = 'left';
+    button.textContent = answer;
+
+    button.onclick = () => checkAnswer(index);
+    area.appendChild(button);
+  });
+
+  const feedback = document.createElement('p');
+  feedback.id = 'quizFeedback';
+  area.appendChild(feedback);
 }
 
-function copySummary(){
-let text=document.getElementById("summaryOutput").textContent;
-if(!text){
-alert("Make a summary first!");
-return;
-}
-navigator.clipboard.writeText(text)
-.then(()=>alert("Summary copied!"))
-.catch(()=>alert("Please select and copy the summary manually."));
+function checkAnswer(index) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[currentQuestion];
+  const feedback = document.getElementById('quizFeedback');
+
+  if (index === q.correct) {
+    score++;
+    feedback.textContent = 'Correct! 🎉';
+  } else {
+    feedback.textContent = 'Not quite! Correct answer: ' +
+      q.a[q.correct];
+  }
+
+  const next = document.createElement('button');
+  next.textContent = 'Next Question';
+  next.onclick = () => {
+    currentQuestion++;
+    showQuestion();
+  };
+
+  document.getElementById('quizArea').appendChild(next);
 }
 
-function saveSummary(){
-let title=document.getElementById("chapterTitle").value.trim()||"Chapter Summary";
-let text=document.getElementById("summaryOutput").textContent;
-
-if(!text){
-alert("Make a summary first!");
-return;
+// STUDY PLANNER
+function getTasks() {
+  return JSON.parse(localStorage.getItem('smTasks') || '[]');
 }
 
-let notes=getData("sm_notes");
-notes.unshift({
-title:title,
-text:text+"\n\nImportant keywords: "+document.getElementById("summaryKeywords").textContent,
-subject:document.getElementById("summarySubject").value,
-id:Date.now()
-});
+function addTask() {
+  const name = document.getElementById('taskInput').value.trim();
+  const date = document.getElementById('taskDate').value;
 
-setData("sm_notes",notes);
-renderNotes();
-alert("Summary saved to My Notes!");
+  if (!name) {
+    alert('Please enter a task.');
+    return;
+  }
+
+  const tasks = getTasks();
+
+  tasks.push({
+    id: Date.now(),
+    name,
+    date,
+    done: false
+  });
+
+  localStorage.setItem('smTasks', JSON.stringify(tasks));
+
+  document.getElementById('taskInput').value = '';
+  document.getElementById('taskDate').value = '';
+
+  renderTasks();
 }
- 
+
+function renderTasks() {
+  const tasks = getTasks();
+  const list = document.getElementById('taskList');
+
+  list.innerHTML = '';
+
+  if (!tasks.length) {
+    list.innerHTML = '<p class="muted">No tasks yet. Add your first task!</p>';
+  }
+
+  tasks.forEach(task => {
+    const item = document.createElement('div');
+    item.className = 'task' + (task.done ? ' done' : '');
+
+    const title = document.createElement('strong');
+    title.textContent = task.name;
+
+    const date = document.createElement('p');
+    date.className = 'small muted';
+    date.textContent = task.date || 'No date selected';
+
+    const complete = document.createElement('button');
+    complete.className = 'green';
+    complete.textContent = task.done ? 'Completed' : 'Mark Done';
+    complete.onclick = () => toggleTask(task.id);
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = 'Delete';
+    remove.onclick = () => deleteTask(task.id);
+
+    item.append(title, date, complete, remove);
+    list.appendChild(item);
+  });
+}
+
+function toggleTask(id) {
+  const tasks = getTasks().map(task => {
+    if (task.id === id) task.done = !task.done;
+    return task;
+  });
+
+  localStorage.setItem('smTasks', JSON.stringify(tasks));
+  renderTasks();
+}
+
+function deleteTask(id) {
+  const tasks = getTasks().filter(task => task.id !== id);
+  localStorage.setItem('smTasks', JSON.stringify(tasks));
+  renderTasks();
+}
+
 // PROGRESS
-function renderProgress(){
-let scores=getData("sm_scores");
-let average=scores.length?
-Math.round(scores.reduce((s,x)=>s+x.percent,0)/scores.length):0;
-document.getElementById("totalQuizzes").textContent=scores.length;
-document.getElementById("averageScore").textContent=average+"%";
-document.getElementById("scoreList").innerHTML=
-scores.slice(0,10).map(s=>`<div class="card">
-<strong>${escapeHTML(s.subject)}</strong>
-<p>${s.score}/${s.total} • ${s.percent}%</p>
-<p class="small">${escapeHTML(s.date)}</p>
-</div>`).join("")||"<p class='small'>Complete a quiz to see your progress.</p>";
+function renderProgress() {
+  const notes = getNotes();
+  const tasks = getTasks();
+  const completed = tasks.filter(task => task.done).length;
+  const percent = tasks.length
+    ? Math.round(completed / tasks.length * 100)
+    : 0;
+
+  document.getElementById('noteCount').textContent = notes.length;
+  document.getElementById('taskCount').textContent = completed;
+  document.getElementById('quizScore').textContent =
+    localStorage.getItem('smQuizScore') || '0';
+
+  document.getElementById('progressFill').style.width =
+    percent + '%';
+
+  document.getElementById('progressText').textContent =
+    percent + '% of your tasks completed';
 }
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
+
+// INITIAL LOAD
+renderNotes();
+renderTasks();
+renderProgress();
+startQuiz();
 </script>
+
 </body>
 </html>
