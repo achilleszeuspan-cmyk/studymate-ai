@@ -538,12 +538,66 @@ function deleteTask(id){
   renderTasks();renderDashboard();renderProgress();
 }
 
+
 // DASHBOARD + PROGRESS
-function renderDashboard(){
-  const notes=read('smNotes'),tasks=read('smTasks');
-  const done=tasks.filter(t=>t.done).length;
-  const pct=tasks.length?Math.round(done/tasks.length*100):0;
-  const score=localStorage.getItem('smBestScore')||0;
-  document.getElementById('dashTasks').textContent=done;
-  document.getElementById('taskBar').style.width=pct+'%';
-  document.getElementById('taskPercent').text
+function renderDashboard() {
+  const notes = read('smNotes');
+  const tasks = read('smTasks');
+  const done = tasks.filter(t => t.done).length;
+  const pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+  const score = localStorage.getItem('smBestScore') || 0;
+
+  document.getElementById('dashTasks').textContent = done;
+  document.getElementById('taskBar').style.width = pct + '%';
+  document.getElementById('taskPercent').textContent = pct + '% of tasks completed';
+  document.getElementById('dashScore').textContent = score;
+  document.getElementById('dashNotes').textContent = notes.length;
+  document.getElementById('dashTotal').textContent = tasks.length;
+  document.getElementById('dashDone').textContent = done;
+  document.getElementById('dashBest').textContent = score;
+
+  const rn = document.getElementById('recentNotes');
+  rn.innerHTML = '';
+  if (!notes.length) rn.textContent = 'Your saved notes will appear here.';
+
+  notes.slice(-3).reverse().forEach(n => {
+    const p = document.createElement('p');
+    p.textContent = '📝 ' + n.title;
+    rn.append(p);
+  });
+
+  const rt = document.getElementById('recentTasks');
+  rt.innerHTML = '';
+  if (!tasks.length) rt.textContent = 'Your study tasks will appear here.';
+
+  tasks.slice(-4).reverse().forEach(t => {
+    const p = document.createElement('p');
+    p.textContent = (t.done ? '✅ ' : '📌 ') + t.name;
+    rt.append(p);
+  });
+}
+
+function renderProgress() {
+  const tasks = read('smTasks');
+  const notes = read('smNotes');
+  const done = tasks.filter(t => t.done).length;
+  const pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+  const score = localStorage.getItem('smBestScore') || 0;
+
+  document.getElementById('pNotes').textContent = notes.length;
+  document.getElementById('pTasks').textContent = tasks.length;
+  document.getElementById('pDone').textContent = done;
+  document.getElementById('pScore').textContent = score;
+  document.getElementById('pBar').style.width = pct + '%';
+  document.getElementById('pText').textContent = pct + '% of your tasks completed';
+}
+
+renderDashboard();
+renderNotes();
+renderTasks();
+renderProgress();
+startQuiz();
+</script>
+</body>
+</html>
+
