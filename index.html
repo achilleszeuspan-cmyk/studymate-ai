@@ -375,19 +375,36 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <script>
 const pageNames=['dashboard','tutor','notes','summary','quiz','planner','progress'];
 
-function showPage(id,button){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav-btn,.mobile-nav button').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('[onclick]').forEach(b=>{
-    if(b.getAttribute('onclick')?.includes("showPage('"+id+"'")) b.classList.add('active');
+
+function showPage(id, button) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
   });
-  if(id==='notes')renderNotes();
-  if(id==='planner')renderTasks();
-  if(id==='progress')renderProgress();
-  if(id==='dashboard')renderDashboard();
-  window.scrollTo(0,0);
+
+  const target = document.getElementById(id);
+
+  if (!target) {
+    alert('Page not found: ' + id);
+    return;
+  }
+
+  target.classList.add('active');
+
+  document.querySelectorAll('.nav-btn, .mobile-nav button').forEach(btn => {
+    btn.classList.toggle(
+      'active',
+      (btn.getAttribute('onclick') || '').includes("showPage('" + id + "'")
+    );
+  });
+
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'notes') renderNotes();
+  if (id === 'planner') renderTasks();
+  if (id === 'progress') renderProgress();
+
+  window.scrollTo(0, 0);
 }
+
 
 function searchPage(value){
   const v=value.toLowerCase().trim();
