@@ -1,752 +1,532 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a33">
 <title>StudyMate AI</title>
 
 <style>
 :root {
-  --bg: #071a33;
-  --panel: #102b4c;
-  --card: #15385e;
-  --blue: #249cff;
-  --cyan: #45d9ff;
-  --text: #f3f8ff;
-  --muted: #a9bfd8;
-  --green: #42d6a4;
+  --bg:#07172e;
+  --panel:#102b4b;
+  --card:#12385c;
+  --blue:#078ee8;
+  --cyan:#19c5ee;
+  --white:#f4f8ff;
+  --muted:#a9bfd5;
+  --green:#21d6a0;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  padding-bottom: 85px;
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:205px;flex-shrink:0;padding:22px 14px;
+  background:#082743;border-right:1px solid #174669;
 }
-
-header {
-  padding: 22px 18px;
-  background: linear-gradient(135deg,#123e70,#087eae);
-  border-radius: 0 0 25px 25px;
+.logo{font-size:21px;font-weight:bold;margin:8px 4px 35px}
+.nav-label{font-size:11px;color:var(--muted);margin:24px 10px 10px}
+.nav-btn{
+  display:block;width:100%;text-align:left;padding:13px;
+  margin:5px 0;border:0;border-radius:10px;
+  color:#c6d9ed;background:transparent;
 }
-
-header h1 {
-  margin: 0;
-  font-size: 25px;
+.nav-btn.active,.nav-btn:hover{
+  background:linear-gradient(90deg,#087bc3,#075b98);
+  color:white;
 }
-
-header p {
-  color: #d7edff;
-  margin-bottom: 0;
+.workspace{flex:1;min-width:0}
+.topbar{
+  height:65px;padding:12px 24px;display:flex;
+  align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:1px solid #163b5d;
 }
-
-main {
-  padding: 16px;
-  max-width: 700px;
-  margin: auto;
+.search{
+  width:min(420px,65%);background:#123d62;border:1px solid #23638d;
+  border-radius:20px;padding:11px 16px;color:white;
 }
-
-.page {
-  display: none;
+.search::placeholder{color:#b4cbe0}
+.top-right{font-size:13px;color:var(--muted)}
+main{padding:22px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{margin:0 0 5px;font-size:23px}
+.subheading{color:var(--muted);font-size:13px;margin:0 0 20px}
+.grid{display:grid;gap:15px}
+.top-grid{grid-template-columns:1.15fr 1fr .75fr}
+.middle-grid{grid-template-columns:.8fr 1.6fr}
+.stats-grid{grid-template-columns:repeat(4,1fr);margin:15px 0}
+.bottom-grid{grid-template-columns:1fr 1.5fr}
+.panel{
+  background:linear-gradient(145deg,#102b4b,#07517d);
+  border:1px solid #1c5279;border-radius:17px;padding:19px;
+  min-width:0;box-shadow:0 8px 25px #00132655;
 }
-
-.page.active {
-  display: block;
+.welcome{
+  min-height:225px;
+  background:linear-gradient(135deg,#102442,#104b79);
+  display:flex;flex-direction:column;justify-content:space-between;
 }
-
-.card {
-  background: var(--panel);
-  border: 1px solid #244a70;
-  border-radius: 17px;
-  padding: 17px;
-  margin-bottom: 15px;
+.welcome h2{font-size:25px;margin:8px 0}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.metric{font-size:28px;font-weight:bold;margin:12px 0}
+.stat{
+  background:#10436a;border:1px solid #1b6593;
+  border-radius:13px;padding:16px;
 }
-
-.hero {
-  background: linear-gradient(135deg,#145b9b,#087eae);
-  padding: 23px;
-  border-radius: 20px;
-  margin-bottom: 17px;
+.stat strong{display:block;font-size:22px;margin-top:8px}
+.progress{
+  height:8px;background:#284963;border-radius:10px;overflow:hidden;
+  margin-top:12px;
 }
-
-.hero h2 {
-  margin-top: 0;
+.progress span{display:block;height:100%;background:var(--cyan)}
+button.primary{
+  border:0;border-radius:9px;padding:11px 16px;
+  background:var(--blue);color:white;font-weight:bold;
 }
-
-h2 {
-  font-size: 21px;
+button.secondary{
+  border:1px solid #32749c;border-radius:9px;padding:10px 14px;
+  background:#17466a;color:white;
 }
-
-h3 {
-  margin-top: 0;
+button.delete{background:#a83c51;color:white;border:0;padding:8px;border-radius:8px}
+input,textarea{
+  width:100%;background:#081f38;border:1px solid #286087;
+  border-radius:9px;color:white;padding:12px;margin:8px 0 14px;
 }
-
-p {
-  line-height: 1.5;
+textarea{min-height:120px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+.feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.feature{
+  padding:15px;border-radius:12px;background:#0d3152;
+  border:1px solid #20547b;color:white;text-align:left;
 }
-
-.muted {
-  color: var(--muted);
+.feature b{display:block;margin-bottom:7px}
+.list-item{
+  padding:13px 0;border-bottom:1px solid #28516e;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
+.list-item:last-child{border:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:450px;font-size:13px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #28516e}
+th{font-size:11px;color:var(--muted)}
+.chart{
+  height:145px;display:flex;align-items:end;gap:7%;
+  padding:10px 5px;border-bottom:1px solid #367092;
 }
-
-.feature {
-  background: var(--card);
-  border: 1px solid #28547e;
-  border-radius: 16px;
-  padding: 16px;
-  cursor: pointer;
-  min-height: 105px;
-  color: white;
-  text-align: left;
+.bar{
+  flex:1;background:linear-gradient(#1dd0f2,#087bd1);
+  border-radius:6px 6px 0 0;min-width:8px;
 }
-
-.feature .emoji {
-  font-size: 26px;
-  display: block;
-  margin-bottom: 9px;
+.chart-labels{display:flex;justify-content:space-around;color:var(--muted);font-size:11px;margin-top:9px}
+.task,.note{
+  background:#0b2b49;padding:13px;border-radius:11px;margin:10px 0;
+  overflow-wrap:anywhere;
 }
-
-button {
-  background: var(--blue);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 15px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 4px 3px 4px 0;
+.task.done{text-decoration:line-through;opacity:.6}
+.mobile-nav{display:none}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:850px){
+  .sidebar{width:165px}
+  .top-grid{grid-template-columns:1fr 1fr}
+  .top-grid .welcome{grid-column:1/-1}
+  .middle-grid,.bottom-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-button.secondary {
-  background: #24496e;
-}
-
-button.green {
-  background: #159b79;
-}
-
-button.danger {
-  background: #b94355;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin: 7px 0 12px;
-  background: #071e38;
-  border: 1px solid #37618a;
-  border-radius: 10px;
-  color: white;
-  font-size: 15px;
-}
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-label {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.result {
-  white-space: pre-wrap;
-  line-height: 1.7;
-  background: #071e38;
-  border-radius: 12px;
-  padding: 13px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
-}
-
-.task, .note {
-  background: #173b60;
-  padding: 12px;
-  border-radius: 12px;
-  margin: 9px 0;
-  overflow-wrap: anywhere;
-}
-
-.task.done {
-  opacity: .6;
-  text-decoration: line-through;
-}
-
-.progress-bar {
-  height: 12px;
-  background: #294766;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 10px 0;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--green);
-  width: 0%;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-around;
-  background: #0c2745;
-  border-top: 1px solid #315779;
-  padding: 9px 3px;
-  padding-bottom: max(9px, env(safe-area-inset-bottom));
-}
-
-nav button {
-  background: transparent;
-  color: #a9bfd8;
-  padding: 8px 5px;
-  margin: 0;
-  font-size: 11px;
-  flex: 1;
-}
-
-nav button.active {
-  color: var(--cyan);
-}
-
-nav span {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 3px;
-}
-
-.small {
-  font-size: 12px;
-}
-
-@media (min-width: 600px) {
-  main {
-    padding: 25px;
+@media(max-width:600px){
+  .app{display:block}
+  .sidebar{display:none}
+  .topbar{height:auto;padding:12px}
+  .top-right{display:none}
+  main{padding:15px;padding-bottom:90px}
+  .top-grid{grid-template-columns:1fr}
+  .top-grid .welcome{grid-column:auto}
+  .stats-grid{gap:9px}
+  .stat{padding:12px}
+  .stat strong{font-size:19px}
+  .panel{padding:15px}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    background:#082743;border-top:1px solid #286087;
+    justify-content:space-around;padding:9px 3px;
+    padding-bottom:max(9px,env(safe-area-inset-bottom));
+    z-index:5;
   }
+  .mobile-nav button{
+    background:none;border:0;color:#b5cbe0;
+    font-size:10px;padding:5px 2px;flex:1;
+  }
+  .mobile-nav button.active{color:var(--cyan)}
+  .mobile-nav span{display:block;font-size:19px;margin-bottom:3px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
-<header>
-  <h1>📘 StudyMate AI</h1>
-  <p>Your smart study companion</p>
+<aside class="sidebar">
+  <div class="logo">📘 StudyMate AI</div>
+  <div class="nav-label">MAIN MENU</div>
+  <button class="nav-btn active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+  <button class="nav-btn" onclick="showPage('tutor',this)">🤖 AI Tutor</button>
+  <button class="nav-btn" onclick="showPage('notes',this)">📝 Smart Notes</button>
+  <button class="nav-btn" onclick="showPage('summary',this)">📚 Summary Maker</button>
+  <button class="nav-btn" onclick="showPage('quiz',this)">🧠 Quiz Zone</button>
+  <button class="nav-btn" onclick="showPage('planner',this)">📅 Study Planner</button>
+  <div class="nav-label">YOUR ACTIVITY</div>
+  <button class="nav-btn" onclick="showPage('progress',this)">📊 My Progress</button>
+</aside>
+
+<div class="workspace">
+<header class="topbar">
+  <input class="search" placeholder="🔎 Search StudyMate..." oninput="searchPage(this.value)">
+  <div class="top-right">📘 My Study Space</div>
 </header>
 
 <main>
 
-<!-- HOME -->
-<section id="home" class="page active">
-  <div class="hero">
-    <h2>Welcome to StudyMate AI! 👋</h2>
-    <p>Your learning journey starts here.</p>
-    <p id="today"></p>
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+  <h1 class="page-heading">Dashboard</h1>
+  <p class="subheading">Your personal learning workspace</p>
+
+  <div class="grid top-grid">
+    <div class="panel welcome">
+      <div>
+        <span class="small muted">WELCOME BACK</span>
+        <h2>Student! 👋</h2>
+        <p class="muted">Ready to make today productive?</p>
+      </div>
+      <button class="primary" onclick="showPage('planner')">Plan your study →</button>
+    </div>
+
+    <div class="panel">
+      <h3>Study Activity</h3>
+      <p class="muted small">Tasks completed</p>
+      <div class="metric" id="dashTasks">0</div>
+      <div class="progress"><span id="taskBar" style="width:0%"></span></div>
+      <p class="muted small" id="taskPercent">Keep going!</p>
+    </div>
+
+    <div class="panel">
+      <h3>Quiz Score</h3>
+      <p class="muted small">Best score</p>
+      <div class="metric" id="dashScore">0</div>
+      <p class="muted small">Points earned</p>
+    </div>
   </div>
 
-  <h2>What would you like to do?</h2>
+  <div class="grid middle-grid" style="margin-top:15px">
+    <div class="panel">
+      <h3>Quick Access</h3>
+      <div class="feature-list">
+        <button class="feature" onclick="showPage('tutor')"><b>🤖 AI Tutor</b><span class="small muted">Ask questions</span></button>
+        <button class="feature" onclick="showPage('notes')"><b>📝 Notes</b><span class="small muted">Save learning</span></button>
+        <button class="feature" onclick="showPage('summary')"><b>📚 Summary</b><span class="small muted">Shorten chapters</span></button>
+        <button class="feature" onclick="showPage('quiz')"><b>🧠 Quiz</b><span class="small muted">Test yourself</span></button>
+      </div>
+    </div>
 
-  <div class="grid">
-    <button class="feature" onclick="showPage('tutor')">
-      <span class="emoji">🤖</span>
-      AI Tutor
-    </button>
+    <div class="panel">
+      <h3>Weekly Study Activity</h3>
+      <div class="chart">
+        <div class="bar" style="height:35%"></div>
+        <div class="bar" style="height:65%"></div>
+        <div class="bar" style="height:45%"></div>
+        <div class="bar" style="height:85%"></div>
+        <div class="bar" style="height:55%"></div>
+        <div class="bar" style="height:95%"></div>
+        <div class="bar" style="height:70%"></div>
+      </div>
+      <div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <p class="muted small">Illustrative activity chart, not recorded study hours.</p>
+    </div>
+  </div>
 
-    <button class="feature" onclick="showPage('notes')">
-      <span class="emoji">📝</span>
-      Smart Notes
-    </button>
+  <div class="grid stats-grid">
+    <div class="stat">📝 Saved Notes<strong id="dashNotes">0</strong></div>
+    <div class="stat">📅 Total Tasks<strong id="dashTotal">0</strong></div>
+    <div class="stat">✅ Completed<strong id="dashDone">0</strong></div>
+    <div class="stat">🏆 Best Quiz<strong id="dashBest">0</strong></div>
+  </div>
 
-    <button class="feature" onclick="showPage('summary')">
-      <span class="emoji">📚</span>
-      Chapter Summary
-    </button>
-
-    <button class="feature" onclick="showPage('quiz')">
-      <span class="emoji">🧠</span>
-      Quiz Zone
-    </button>
-
-    <button class="feature" onclick="showPage('planner')">
-      <span class="emoji">📅</span>
-      Study Planner
-    </button>
-
-    <button class="feature" onclick="showPage('progress')">
-      <span class="emoji">📊</span>
-      My Progress
-    </button>
+  <div class="grid bottom-grid">
+    <div class="panel">
+      <h3>Recent Notes</h3>
+      <div id="recentNotes" class="muted small">Your saved notes will appear here.</div>
+    </div>
+    <div class="panel">
+      <h3>Upcoming Study Tasks</h3>
+      <div id="recentTasks" class="muted small">Your study tasks will appear here.</div>
+    </div>
   </div>
 </section>
 
 <!-- AI TUTOR -->
 <section id="tutor" class="page">
-  <h2>🤖 AI Tutor</h2>
-  <div class="card">
-    <h3>Choose your AI assistant</h3>
-    <p class="muted">Open an AI assistant to ask questions and learn.</p>
-    <button onclick="openAI('chatgpt')">Open ChatGPT ↗</button>
-    <button class="secondary" onclick="openAI('claude')">Open Claude ↗</button>
+  <h1 class="page-heading">AI Study Assistants</h1>
+  <p class="subheading">Choose an assistant for your learning.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="panel">
+      <h2>🤖 ChatGPT</h2>
+      <p class="muted">Ask doubts, understand lessons and practise questions.</p>
+      <button class="primary" onclick="window.open('https://chatgpt.com/','_blank')">Open ChatGPT ↗</button>
+    </div>
+    <div class="panel">
+      <h2>🟠 Claude</h2>
+      <p class="muted">Explore explanations and work through difficult topics.</p>
+      <button class="primary" onclick="window.open('https://claude.ai/','_blank')">Open Claude ↗</button>
+    </div>
   </div>
-  <p class="muted small">These buttons open the AI services in your browser. Their services may require sign-in.</p>
 </section>
 
 <!-- NOTES -->
 <section id="notes" class="page">
-  <h2>📝 Smart Notes</h2>
-  <div class="card">
+  <h1 class="page-heading">Smart Notes</h1>
+  <p class="subheading">Create and organise your study notes.</p>
+  <div class="panel">
     <label>Note title</label>
     <input id="noteTitle" placeholder="Enter note title">
-
-    <label>Your notes</label>
-    <textarea id="noteText" placeholder="Write your study notes here..."></textarea>
-
-    <button onclick="saveNote()">Save Note</button>
+    <label>Note content</label>
+    <textarea id="noteText" placeholder="Write your notes here..."></textarea>
+    <button class="primary" onclick="saveNote()">Save Note</button>
   </div>
-  <h3>Saved Notes</h3>
-  <div id="notesList"></div>
+  <div class="panel" style="margin-top:15px">
+    <h3>Saved Notes</h3>
+    <div id="notesList"></div>
+  </div>
 </section>
 
 <!-- SUMMARY -->
 <section id="summary" class="page">
-  <h2>📚 Chapter Summary Maker</h2>
-  <div class="card">
-    <p class="muted">Paste your chapter text below to create a shorter version.</p>
-    <textarea id="chapterText" placeholder="Paste your chapter text here..."></textarea>
-    <button onclick="makeSummary()">Generate Summary</button>
-    <div id="summaryResult" class="result" style="display:none"></div>
+  <h1 class="page-heading">Chapter Summary Maker</h1>
+  <p class="subheading">Paste your chapter text to create a shorter version.</p>
+  <div class="panel">
+    <textarea id="chapterText" placeholder="Paste chapter text here..."></textarea>
+    <button class="primary" onclick="makeSummary()">Generate Summary</button>
+    <div id="summaryResult" class="task" style="display:none;white-space:pre-wrap"></div>
   </div>
 </section>
 
 <!-- QUIZ -->
 <section id="quiz" class="page">
-  <h2>🧠 Quiz Zone</h2>
-  <div class="card">
-    <p class="muted">Test your knowledge with a short general knowledge quiz.</p>
-    <div id="quizArea"></div>
-    <button onclick="startQuiz()">Start / Restart Quiz</button>
+  <h1 class="page-heading">Quiz Zone</h1>
+  <p class="subheading">Test your knowledge.</p>
+  <div class="panel">
+    <div id="quizArea">Press Start Quiz when you're ready.</div>
+    <button class="primary" onclick="startQuiz()">Start / Restart Quiz</button>
   </div>
 </section>
 
 <!-- PLANNER -->
 <section id="planner" class="page">
-  <h2>📅 Study Planner</h2>
-  <div class="card">
-    <label>Study task</label>
+  <h1 class="page-heading">Study Planner</h1>
+  <p class="subheading">Organise your learning tasks.</p>
+  <div class="panel">
+    <label>Task name</label>
     <input id="taskInput" placeholder="Example: Revise Biology">
-
-    <label>Study date</label>
+    <label>Due date</label>
     <input id="taskDate" type="date">
-
-    <button onclick="addTask()">Add Task</button>
+    <button class="primary" onclick="addTask()">Add Study Task</button>
   </div>
-
-  <h3>My Tasks</h3>
-  <div id="taskList"></div>
+  <div class="panel" style="margin-top:15px">
+    <h3>My Tasks</h3>
+    <div id="taskList"></div>
+  </div>
 </section>
 
 <!-- PROGRESS -->
 <section id="progress" class="page">
-  <h2>📊 My Progress</h2>
-
-  <div class="card">
-    <h3>Study Activity</h3>
-    <p>Notes saved: <strong id="noteCount">0</strong></p>
-    <p>Tasks completed: <strong id="taskCount">0</strong></p>
-    <p>Quiz points: <strong id="quizScore">0</strong></p>
+  <h1 class="page-heading">My Progress</h1>
+  <p class="subheading">A snapshot of your study activity.</p>
+  <div class="grid stats-grid">
+    <div class="stat">📝 Notes<strong id="pNotes">0</strong></div>
+    <div class="stat">📅 Tasks<strong id="pTasks">0</strong></div>
+    <div class="stat">✅ Completed<strong id="pDone">0</strong></div>
+    <div class="stat">🏆 Best Quiz<strong id="pScore">0</strong></div>
   </div>
-
-  <div class="card">
+  <div class="panel">
     <h3>Task Completion</h3>
-    <div class="progress-bar">
-      <div id="progressFill" class="progress-fill"></div>
-    </div>
-    <p id="progressText" class="muted">0% completed</p>
+    <div class="progress"><span id="pBar" style="width:0%"></span></div>
+    <p id="pText" class="muted">0% completed</p>
   </div>
 </section>
 
 </main>
+<footer>StudyMate AI · Your personal learning companion</footer>
+</div>
+</div>
 
-<!-- BOTTOM NAVIGATION -->
-<nav>
-  <button class="active" data-page="home" onclick="showPage('home')">
-    <span>🏠</span>Home
-  </button>
-  <button data-page="tutor" onclick="showPage('tutor')">
-    <span>🤖</span>AI
-  </button>
-  <button data-page="notes" onclick="showPage('notes')">
-    <span>📝</span>Notes
-  </button>
-  <button data-page="quiz" onclick="showPage('quiz')">
-    <span>🧠</span>Quiz
-  </button>
-  <button data-page="planner" onclick="showPage('planner')">
-    <span>📅</span>Plan
-  </button>
+<nav class="mobile-nav">
+  <button class="active" onclick="showPage('dashboard',this)"><span>🏠</span>Home</button>
+  <button onclick="showPage('tutor',this)"><span>🤖</span>AI</button>
+  <button onclick="showPage('notes',this)"><span>📝</span>Notes</button>
+  <button onclick="showPage('quiz',this)"><span>🧠</span>Quiz</button>
+  <button onclick="showPage('planner',this)"><span>📅</span>Plan</button>
 </nav>
 
 <script>
-// PAGE NAVIGATION
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
+const pageNames=['dashboard','tutor','notes','summary','quiz','planner','progress'];
 
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-
-  document.querySelectorAll('nav button').forEach(button => {
-    button.classList.toggle('active', button.dataset.page === id);
+  document.querySelectorAll('.nav-btn,.mobile-nav button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('[onclick]').forEach(b=>{
+    if(b.getAttribute('onclick')?.includes("showPage('"+id+"'")) b.classList.add('active');
   });
-
-  if (id === 'notes') renderNotes();
-  if (id === 'planner') renderTasks();
-  if (id === 'progress') renderProgress();
-
-  window.scrollTo(0, 0);
+  if(id==='notes')renderNotes();
+  if(id==='planner')renderTasks();
+  if(id==='progress')renderProgress();
+  if(id==='dashboard')renderDashboard();
+  window.scrollTo(0,0);
 }
 
-// DATE
-document.getElementById('today').textContent =
-  new Date().toLocaleDateString(undefined, {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  });
-
-// AI LINKS
-function openAI(name) {
-  const urls = {
-    chatgpt: 'https://chatgpt.com/',
-    claude: 'https://claude.ai/'
-  };
-  window.open(urls[name], '_blank', 'noopener');
+function searchPage(value){
+  const v=value.toLowerCase().trim();
+  if(!v)return;
+  const found=pageNames.find(p=>p.includes(v));
+  if(found)showPage(found);
 }
+
+function read(key){
+  try{return JSON.parse(localStorage.getItem(key)||'[]')}
+  catch(e){return []}
+}
+function save(key,data){localStorage.setItem(key,JSON.stringify(data))}
 
 // NOTES
-function getNotes() {
-  return JSON.parse(localStorage.getItem('smNotes') || '[]');
-}
-
-function saveNote() {
-  const title = document.getElementById('noteTitle').value.trim();
-  const content = document.getElementById('noteText').value.trim();
-
-  if (!title || !content) {
-    alert('Please enter a title and note.');
-    return;
-  }
-
-  const notes = getNotes();
-  notes.push({
-    id: Date.now(),
-    title,
-    content
-  });
-
-  localStorage.setItem('smNotes', JSON.stringify(notes));
-
-  document.getElementById('noteTitle').value = '';
-  document.getElementById('noteText').value = '';
-
-  renderNotes();
+function saveNote(){
+  const title=document.getElementById('noteTitle').value.trim();
+  const content=document.getElementById('noteText').value.trim();
+  if(!title||!content){alert('Enter a title and note.');return}
+  const notes=read('smNotes');
+  notes.push({id:Date.now(),title,content});
+  save('smNotes',notes);
+  document.getElementById('noteTitle').value='';
+  document.getElementById('noteText').value='';
+  renderNotes();renderDashboard();
   alert('Note saved!');
 }
-
-function renderNotes() {
-  const notes = getNotes();
-  const list = document.getElementById('notesList');
-
-  list.innerHTML = '';
-
-  if (!notes.length) {
-    list.innerHTML = '<p class="muted">No notes saved yet.</p>';
-  }
-
-  notes.slice().reverse().forEach(note => {
-    const item = document.createElement('div');
-    item.className = 'note';
-
-    const heading = document.createElement('h3');
-    heading.textContent = note.title;
-
-    const content = document.createElement('p');
-    content.textContent = note.content;
-
-    const remove = document.createElement('button');
-    remove.className = 'danger';
-    remove.textContent = 'Delete';
-    remove.onclick = () => deleteNote(note.id);
-
-    item.append(heading, content, remove);
-    list.appendChild(item);
+function renderNotes(){
+  const list=document.getElementById('notesList');
+  const notes=read('smNotes');
+  list.innerHTML='';
+  if(!notes.length){list.textContent='No notes saved yet.';return}
+  notes.slice().reverse().forEach(n=>{
+    const item=document.createElement('div');item.className='note';
+    const h=document.createElement('h3');h.textContent=n.title;
+    const p=document.createElement('p');p.textContent=n.content;
+    const d=document.createElement('button');d.className='delete';
+    d.textContent='Delete';d.onclick=()=>deleteNote(n.id);
+    item.append(h,p,d);list.append(item);
   });
 }
-
-function deleteNote(id) {
-  const notes = getNotes().filter(note => note.id !== id);
-  localStorage.setItem('smNotes', JSON.stringify(notes));
-  renderNotes();
+function deleteNote(id){
+  save('smNotes',read('smNotes').filter(n=>n.id!==id));
+  renderNotes();renderDashboard();renderProgress();
 }
 
-// CHAPTER SUMMARY
-function makeSummary() {
-  const text = document.getElementById('chapterText').value.trim();
-  const result = document.getElementById('summaryResult');
-
-  if (!text) {
-    alert('Please paste your chapter text first.');
-    return;
-  }
-
-  const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
-  const count = Math.max(1, Math.ceil(sentences.length * 0.35));
-
-  result.textContent = sentences
-    .slice(0, count)
-    .map(s => s.trim())
-    .join(' ');
-
-  result.style.display = 'block';
+// SUMMARY
+function makeSummary(){
+  const text=document.getElementById('chapterText').value.trim();
+  const out=document.getElementById('summaryResult');
+  if(!text){alert('Paste your chapter text first.');return}
+  const sentences=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];
+  const count=Math.max(1,Math.ceil(sentences.length*.35));
+  out.textContent=sentences.slice(0,count).map(s=>s.trim()).join(' ');
+  out.style.display='block';
 }
 
 // QUIZ
-const questions = [
-  {
-    q: 'Which planet is known as the Red Planet?',
-    a: ['Earth', 'Mars', 'Venus', 'Jupiter'],
-    correct: 1
-  },
-  {
-    q: 'What is the chemical symbol for water?',
-    a: ['CO2', 'O2', 'H2O', 'NaCl'],
-    correct: 2
-  },
-  {
-    q: 'Which is the largest ocean?',
-    a: ['Indian', 'Atlantic', 'Arctic', 'Pacific'],
-    correct: 3
-  },
-  {
-    q: 'How many sides does a hexagon have?',
-    a: ['Five', 'Six', 'Seven', 'Eight'],
-    correct: 1
-  },
-  {
-    q: 'Which gas do plants absorb?',
-    a: ['Oxygen', 'Nitrogen', 'Carbon dioxide', 'Hydrogen'],
-    correct: 2
-  }
+const questions=[
+  {q:'Which planet is known as the Red Planet?',a:['Earth','Mars','Venus','Jupiter'],c:1},
+  {q:'What is the chemical formula for water?',a:['CO2','O2','H2O','NaCl'],c:2},
+  {q:'Which is the largest ocean?',a:['Indian','Atlantic','Arctic','Pacific'],c:3},
+  {q:'How many sides does a hexagon have?',a:['Five','Six','Seven','Eight'],c:1},
+  {q:'Which gas do plants absorb?',a:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],c:2}
 ];
-
-let currentQuestion = 0;
-let score = 0;
-let answered = false;
-
-function startQuiz() {
-  currentQuestion = 0;
-  score = 0;
-  answered = false;
-  showQuestion();
-}
-
-function showQuestion() {
-  const area = document.getElementById('quizArea');
-
-  if (currentQuestion >= questions.length) {
-    area.innerHTML = `
-      <h3>Quiz completed! 🎉</h3>
-      <p>Your score: ${score} / ${questions.length}</p>
-    `;
-
-    localStorage.setItem('smQuizScore',
-      String(Math.max(score, Number(localStorage.getItem('smQuizScore') || 0))));
-
-    return;
+let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;showQuestion()}
+function showQuestion(){
+  const area=document.getElementById('quizArea');
+  if(qi>=questions.length){
+    area.textContent='Quiz completed! Your score: '+score+' / '+questions.length;
+    const best=Math.max(score,Number(localStorage.getItem('smBestScore')||0));
+    localStorage.setItem('smBestScore',best);
+    renderDashboard();return;
   }
-
-  answered = false;
-  const q = questions[currentQuestion];
-
-  area.innerHTML = '';
-
-  const heading = document.createElement('h3');
-  heading.textContent =
-    `Question ${currentQuestion + 1}: ${q.q}`;
-  area.appendChild(heading);
-
-  q.a.forEach((answer, index) => {
-    const button = document.createElement('button');
-    button.className = 'secondary';
-    button.style.display = 'block';
-    button.style.width = '100%';
-    button.style.textAlign = 'left';
-    button.textContent = answer;
-
-    button.onclick = () => checkAnswer(index);
-    area.appendChild(button);
+  answered=false;
+  const q=questions[qi];area.innerHTML='';
+  const h=document.createElement('h3');h.textContent='Question '+(qi+1)+': '+q.q;area.append(h);
+  q.a.forEach((a,i)=>{
+    const b=document.createElement('button');b.className='secondary';
+    b.style.display='block';b.style.width='100%';b.style.margin='9px 0';
+    b.textContent=a;b.onclick=()=>answer(i);area.append(b);
   });
-
-  const feedback = document.createElement('p');
-  feedback.id = 'quizFeedback';
-  area.appendChild(feedback);
+  const f=document.createElement('p');f.id='feedback';area.append(f);
+}
+function answer(i){
+  if(answered)return;answered=true;
+  const q=questions[qi];
+  document.getElementById('feedback').textContent=
+    i===q.c?(score++,'Correct! 🎉'):'Correct answer: '+q.a[q.c];
+  const b=document.createElement('button');b.className='primary';
+  b.textContent='Next Question';b.onclick=()=>{qi++;showQuestion()};
+  document.getElementById('quizArea').append(b);
 }
 
-function checkAnswer(index) {
-  if (answered) return;
-  answered = true;
-
-  const q = questions[currentQuestion];
-  const feedback = document.getElementById('quizFeedback');
-
-  if (index === q.correct) {
-    score++;
-    feedback.textContent = 'Correct! 🎉';
-  } else {
-    feedback.textContent = 'Not quite! Correct answer: ' +
-      q.a[q.correct];
-  }
-
-  const next = document.createElement('button');
-  next.textContent = 'Next Question';
-  next.onclick = () => {
-    currentQuestion++;
-    showQuestion();
-  };
-
-  document.getElementById('quizArea').appendChild(next);
+// PLANNER
+function addTask(){
+  const name=document.getElementById('taskInput').value.trim();
+  const date=document.getElementById('taskDate').value;
+  if(!name){alert('Enter a task name.');return}
+  const tasks=read('smTasks');
+  tasks.push({id:Date.now(),name,date,done:false});
+  save('smTasks',tasks);
+  document.getElementById('taskInput').value='';
+  document.getElementById('taskDate').value='';
+  renderTasks();renderDashboard();renderProgress();
 }
-
-// STUDY PLANNER
-function getTasks() {
-  return JSON.parse(localStorage.getItem('smTasks') || '[]');
-}
-
-function addTask() {
-  const name = document.getElementById('taskInput').value.trim();
-  const date = document.getElementById('taskDate').value;
-
-  if (!name) {
-    alert('Please enter a task.');
-    return;
-  }
-
-  const tasks = getTasks();
-
-  tasks.push({
-    id: Date.now(),
-    name,
-    date,
-    done: false
-  });
-
-  localStorage.setItem('smTasks', JSON.stringify(tasks));
-
-  document.getElementById('taskInput').value = '';
-  document.getElementById('taskDate').value = '';
-
-  renderTasks();
-}
-
-function renderTasks() {
-  const tasks = getTasks();
-  const list = document.getElementById('taskList');
-
-  list.innerHTML = '';
-
-  if (!tasks.length) {
-    list.innerHTML = '<p class="muted">No tasks yet. Add your first task!</p>';
-  }
-
-  tasks.forEach(task => {
-    const item = document.createElement('div');
-    item.className = 'task' + (task.done ? ' done' : '');
-
-    const title = document.createElement('strong');
-    title.textContent = task.name;
-
-    const date = document.createElement('p');
-    date.className = 'small muted';
-    date.textContent = task.date || 'No date selected';
-
-    const complete = document.createElement('button');
-    complete.className = 'green';
-    complete.textContent = task.done ? 'Completed' : 'Mark Done';
-    complete.onclick = () => toggleTask(task.id);
-
-    const remove = document.createElement('button');
-    remove.className = 'danger';
-    remove.textContent = 'Delete';
-    remove.onclick = () => deleteTask(task.id);
-
-    item.append(title, date, complete, remove);
-    list.appendChild(item);
+function renderTasks(){
+  const list=document.getElementById('taskList'),tasks=read('smTasks');
+  list.innerHTML='';
+  if(!tasks.length){list.textContent='No tasks yet.';return}
+  tasks.forEach(t=>{
+    const item=document.createElement('div');item.className='task'+(t.done?' done':'');
+    const name=document.createElement('b');name.textContent=t.name;
+    const date=document.createElement('p');date.className='muted small';
+    date.textContent=t.date||'No due date';
+    const done=document.createElement('button');done.className='secondary';
+    done.textContent=t.done?'Completed':'Mark Done';
+    done.onclick=()=>toggleTask(t.id);
+    const del=document.createElement('button');del.className='delete';
+    del.textContent='Delete';del.onclick=()=>deleteTask(t.id);
+    item.append(name,date,done,del);list.append(item);
   });
 }
-
-function toggleTask(id) {
-  const tasks = getTasks().map(task => {
-    if (task.id === id) task.done = !task.done;
-    return task;
-  });
-
-  localStorage.setItem('smTasks', JSON.stringify(tasks));
-  renderTasks();
+function toggleTask(id){
+  const tasks=read('smTasks').map(t=>t.id===id?{...t,done:!t.done}:t);
+  save('smTasks',tasks);renderTasks();renderDashboard();renderProgress();
+}
+function deleteTask(id){
+  save('smTasks',read('smTasks').filter(t=>t.id!==id));
+  renderTasks();renderDashboard();renderProgress();
 }
 
-function deleteTask(id) {
-  const tasks = getTasks().filter(task => task.id !== id);
-  localStorage.setItem('smTasks', JSON.stringify(tasks));
-  renderTasks();
-}
-
-// PROGRESS
-function renderProgress() {
-  const notes = getNotes();
-  const tasks = getTasks();
-  const completed = tasks.filter(task => task.done).length;
-  const percent = tasks.length
-    ? Math.round(completed / tasks.length * 100)
-    : 0;
-
-  document.getElementById('noteCount').textContent = notes.length;
-  document.getElementById('taskCount').textContent = completed;
-  document.getElementById('quizScore').textContent =
-    localStorage.getItem('smQuizScore') || '0';
-
-  document.getElementById('progressFill').style.width =
-    percent + '%';
-
-  document.getElementById('progressText').textContent =
-    percent + '% of your tasks completed';
-}
-
-// INITIAL LOAD
-renderNotes();
-renderTasks();
-renderProgress();
-startQuiz();
-</script>
-
-</body>
-</html>
+// DASHBOARD + PROGRESS
+function renderDashboard(){
+  const notes=read('smNotes'),tasks=read('smTasks');
+  const done=tasks.filter(t=>t.done).length;
+  const pct=tasks.length?Math.round(done/tasks.length*100):0;
+  const score=localStorage.getItem('smBestScore')||0;
+  document.getElementById('dashTasks').textContent=done;
+  document.getElementById('taskBar').style.width=pct+'%';
+  document.getElementById('taskPercent').text
